@@ -162,9 +162,21 @@ progress.py      completion % and play time, shared by status and the scoreboard
 ui.py            all screen output, keyboard input, and the numbered menu
 floor_map.py     the map: an ASCII plan of the 2nd floor showing where you are
 music.py         background music for the Pygame window
-assets/          pictures, fonts, music and sounds used by the Pygame window
+assets/          everything the Pygame window shows and plays
+  images/        rooms/ backgrounds, map/ the floor map, characters/ faces, ui/ boxes and icons
+  fonts/         the fonts, with the licenses of the ones we did not make
+  music/         the three background loops
+  sounds/        typing blips, the menu tick and the combat and victory cues
 rooms/           one file per room
 tests/
   test_room_contract.py   runs against every registered room, automatically
   test_*.py               one file per engine module
 ```
+
+## License
+
+The code is under the [MIT License](LICENSE): you may use and change it, as long as you keep the
+copyright notice. The pictures, the AmazeHand font, the music and the sounds are ours too and are
+under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/): you may use them with credit.
+[CREDITS.md](CREDITS.md) lists who made each one, and the fonts we used from others under their
+own licenses. The people behind the game are in [AUTHORS.md](AUTHORS.md).
