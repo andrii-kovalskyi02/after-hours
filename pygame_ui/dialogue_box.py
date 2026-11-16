@@ -52,7 +52,7 @@ class DialogueBox:
         self.text = text
         self.art: dict[str, pygame.Surface] = {}
         for file in (TEXT_BOX_FILE, CHAT_BOX_FILE):
-            picture = assets.load_picture(file)
+            picture = assets.load_picture(assets.UI_PICTURES, file)
             if picture is not None:
                 self.art[file] = picture
         self._cache: dict[tuple, pygame.Surface] = {}

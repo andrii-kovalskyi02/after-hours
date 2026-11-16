@@ -84,7 +84,7 @@ class PauseMenu:
         self.hearts_size = max(12, round(size * 3.0))
         self.hearts_font = load_heart_font(self.hearts_size)
         self.hearts_text_font = window.text.font_at(self.hearts_size)
-        self.icon_art = assets.load_picture(ICON_FILE)
+        self.icon_art = assets.load_picture(assets.UI_PICTURES, ICON_FILE)
         self._icon: pygame.Surface | None = None
 
         self.view = "menu"  # "menu", "scoreboard", "controls", "quit" or "map"

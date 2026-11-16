@@ -18,7 +18,7 @@ REPO = Path(__file__).resolve().parent.parent
 SOURCE = REPO / "build" / "web-src"
 SITE = SOURCE / "build" / "web"  # what pygbag makes, and what gets uploaded
 TEMPLATE = REPO / "web" / "after_hours.tmpl"  # the page around the game, and its loading screen
-PAGE_FONT = REPO / "assets" / "AmazeHand-Regular.ttf"  # the loading screen's font
+PAGE_FONT = REPO / "assets" / "fonts" / "AmazeHand-Regular.ttf"  # the loading screen's font
 # what the browser needs: the game's code and its assets, not the tests or the tools
 FOLDERS = ("assets", "leaderboard", "pygame_ui", "rooms")
 

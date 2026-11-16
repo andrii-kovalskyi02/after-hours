@@ -40,7 +40,7 @@ FPS = 60
 
 # the background music: the intro loop on the first screen (while the name is typed), the
 # exploring loop once the game has started, and the boss loop near a boss
-MUSIC_FILES = {"intro": "music_intro.ogg", "explore": "music_explore.ogg", "boss": "music_boss.ogg"}
+MUSIC_FILES = {"intro": "intro.ogg", "explore": "explore.ogg", "boss": "boss.ogg"}
 # samples of sound the mixer keeps ready in a browser (about 0.05 seconds): enough to get past a
 # slow frame, short enough that the typing blips still land on their letters
 AUDIO_BUFFER_BROWSER = 2048
@@ -107,7 +107,9 @@ class TerminalWindow:
         self.floor_map = FloorMap()
         self.fade = RoomFade()
         self.pause_menu = PauseMenu(self)
-        self.music = Music({name: assets.path(file) for name, file in MUSIC_FILES.items()})
+        self.music = Music(
+            {name: assets.path(assets.MUSIC, file) for name, file in MUSIC_FILES.items()}
+        )
         self.blips = TypingBlips()
         self.tick = MenuTick()
         self.cue_sounds = load_cue_sounds()

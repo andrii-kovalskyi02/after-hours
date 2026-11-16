@@ -1,4 +1,4 @@
-"""Finding and loading the pictures in ``assets/``.
+"""Finding and loading the files in ``assets/``: pictures, fonts, music and sounds.
 
 A missing file never crashes the game: the loaders return None, and whatever would have been
 drawn is simply left out.
@@ -12,6 +12,15 @@ import os
 import pygame
 
 ASSETS_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
+
+# the folders inside assets/, one for each kind of file
+ROOM_PICTURES = os.path.join("images", "rooms")  # a background for each room
+MAP_PICTURES = os.path.join("images", "map")  # the floor map and what is drawn over it
+CHARACTER_PICTURES = os.path.join("images", "characters")  # the faces in the speaker cloud
+UI_PICTURES = os.path.join("images", "ui")  # boxes, clouds and icons around the story
+FONTS = "fonts"
+MUSIC = "music"
+SOUNDS = "sounds"  # sound effects
 
 # background picture per room, keyed by the "== Room Name ==" header the game prints on entry.
 # A room with no entry gets a plain black background
@@ -56,13 +65,13 @@ def load_positions(folder: str) -> dict[str, tuple[int, int]]:
         return {key: (xy[0], xy[1]) for key, xy in json.load(handle).items()}
 
 
-def load_cover(filename: str, width: int, height: int) -> pygame.Surface | None:
+def load_cover(*parts: str, width: int, height: int) -> pygame.Surface | None:
     """Load a background picture that fills width x height without stretching.
 
     It is scaled just enough to cover the whole screen, keeping its shape, and the overflow is
     trimmed evenly off both sides. None if the file is missing.
     """
-    file = path(filename)
+    file = path(*parts)
     if not os.path.exists(file):
         return None
     image = pygame.image.load(file).convert()
@@ -77,4 +86,6 @@ def load_cover(filename: str, width: int, height: int) -> pygame.Surface | None:
 def load_room_image(header: str, width: int, height: int) -> pygame.Surface | None:
     """The background for the room whose "== Room Name ==" header is ``header``, if it has one."""
     filename = ROOM_IMAGES.get(header)
-    return None if filename is None else load_cover(filename, width, height)
+    if filename is None:
+        return None
+    return load_cover(ROOM_PICTURES, filename, width=width, height=height)

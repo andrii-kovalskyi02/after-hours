@@ -42,7 +42,7 @@ TYPE_SOUND_VOLUME = 0.26  # the backpack's blip: the loudness the others are mat
 
 def load_sound(name: str, volume: float = 1.0) -> pygame.mixer.Sound | None:
     """Load a sound from assets/, or None if there is no file or no sound on this computer."""
-    path = assets.path(name)
+    path = assets.path(assets.SOUNDS, name)
     if not os.path.exists(path):
         return None
     try:
@@ -143,13 +143,13 @@ def load_type_sound(
     file does at the normal volume, however loud this file was recorded - or ``softness`` times
     as loud, for a sound meant to be quieter.
     """
-    path = assets.path(name)
+    path = assets.path(assets.SOUNDS, name)
     if not os.path.exists(path):
         return None
     volume = TYPE_SOUND_VOLUME
     if like is not None:
         own = loudness(path, attack)
-        wanted = loudness(assets.path(like))
+        wanted = loudness(assets.path(assets.SOUNDS, like))
         if own > 0 and wanted > 0:
             volume = min(1.0, TYPE_SOUND_VOLUME * softness * wanted / own)
     try:
@@ -221,7 +221,7 @@ class TypingBlips:
         clipped = self._clipped.get(key)
         if clipped is None:
             attack = TYPE_SOUND_BOSS_ATTACK if voice == "boss" else TYPE_SOUND_ATTACK
-            clipped = shape_sound(assets.path(name), milliseconds / 1000, attack)
+            clipped = shape_sound(assets.path(assets.SOUNDS, name), milliseconds / 1000, attack)
             if clipped is None:
                 return sound
             clipped.set_volume(sound.get_volume())

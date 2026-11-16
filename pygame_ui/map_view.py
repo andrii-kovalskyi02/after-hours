@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import os
 import time
 
 import pygame
@@ -10,16 +11,16 @@ import ui
 from pygame_ui import assets
 from pygame_ui.text import TextRenderer
 
-# the map (assets/floor_map.png), sized to fill this much of the window
-MAP_FILE = "floor_map.png"
+# the map (assets/images/map/map.png), sized to fill this much of the window
+MAP_FILE = "map.png"
 SCREEN_FRACTION = 0.92
 # the white scribble drawn over the room you are in, and the padlocks drawn over every room that
 # is still locked: one picture per room, and where each goes in the folder's index.json
-ROOMS_DIR = "floor_map_rooms"
-LOCKS_DIR = "floor_map_locks"
+ROOMS_DIR = os.path.join(assets.MAP_PICTURES, "rooms")
+LOCKS_DIR = os.path.join(assets.MAP_PICTURES, "locks")
 # the little map in the bottom right corner that says "press M": a messy doodle, this tall as a
 # share of the window. It is only shown once the plan has been taken, checked this often
-ICON_FILE = "floor_map_icon.png"
+ICON_FILE = "icon.png"
 ICON_HEIGHT = 0.1
 ICON_CHECK_SECONDS = 0.5
 
@@ -29,10 +30,10 @@ class FloorMap:
 
     def __init__(self) -> None:
         """Load the map and its overlays; with no map file, there is simply no map."""
-        self.art = assets.load_picture(MAP_FILE)
+        self.art = assets.load_picture(assets.MAP_PICTURES, MAP_FILE)
         self.rooms = assets.load_positions(ROOMS_DIR)
         self.locks = assets.load_positions(LOCKS_DIR)
-        self.icon_art = assets.load_picture(ICON_FILE)
+        self.icon_art = assets.load_picture(assets.MAP_PICTURES, ICON_FILE)
         self._scaled: tuple[tuple[int, int], pygame.Surface] | None = None
         self._overlays: dict[tuple, pygame.Surface] = {}
         self._icon: pygame.Surface | None = None

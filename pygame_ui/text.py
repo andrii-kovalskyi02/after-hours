@@ -43,7 +43,7 @@ BIG_FACTOR = 1.35
 def load_main_font(size: int) -> pygame.font.Font:
     """The game's own font at ``size``, or a system font if the files are missing."""
     for filename in (MAIN_FONT_FILE, BACKUP_FONT_FILE):
-        path = assets.path(filename)
+        path = assets.path(assets.FONTS, filename)
         if os.path.exists(path):
             return pygame.font.Font(path, size)
     return pygame.font.SysFont("consolas", size)  # assets missing - better than crashing
@@ -51,15 +51,15 @@ def load_main_font(size: int) -> pygame.font.Font:
 
 def load_heart_font(size: int) -> pygame.font.Font | None:
     """The heart and skull font at ``size``, or None (they then draw as boxes)."""
-    path = assets.path(HEART_FONT_FILE)
+    path = assets.path(assets.FONTS, HEART_FONT_FILE)
     return pygame.font.Font(path, size) if os.path.exists(path) else None
 
 
 def _load_fallback_fonts(size: int) -> list[pygame.font.Font]:
     return [
-        pygame.font.Font(assets.path(filename), size)
+        pygame.font.Font(assets.path(assets.FONTS, filename), size)
         for filename in FALLBACK_FONT_FILES
-        if os.path.exists(assets.path(filename))
+        if os.path.exists(assets.path(assets.FONTS, filename))
     ]
 
 

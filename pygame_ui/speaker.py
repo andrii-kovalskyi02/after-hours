@@ -11,8 +11,9 @@ import world
 from pygame_ui import assets
 from pygame_ui.game_bridge import SpeakerChange
 
-# the cloud a speaker's face pops up in, and the faces that go in it (assets/<who>_<mood>.png).
-# Its height is this share of the window's, and it grows in and shrinks out in these many seconds
+# the cloud a speaker's face pops up in, and the faces that go in it
+# (assets/images/characters/<who>_<mood>.png). Its height is this share of the window's, and it
+# grows in and shrinks out in these many seconds
 CLOUD_FILE = "speaker_cloud.png"
 MOODS = ("speaking", "smiling", "upset")
 HEIGHT = 0.15
@@ -31,10 +32,10 @@ class Speaker:
 
     def __init__(self) -> None:
         """Load the cloud and the faces, and every boss's name."""
-        self.cloud = assets.load_picture(CLOUD_FILE)
+        self.cloud = assets.load_picture(assets.UI_PICTURES, CLOUD_FILE)
         self.faces: dict[tuple[str, str], pygame.Surface] = {}
         for mood in MOODS:
-            face = assets.load_picture(f"backpack_{mood}.png")
+            face = assets.load_picture(assets.CHARACTER_PICTURES, f"backpack_{mood}.png")
             if face is not None:
                 self.faces[("backpack", mood)] = face
         self.names = {
